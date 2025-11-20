@@ -107,5 +107,28 @@
       });
     });
   </script>
+
+  <!-- Sidebar Toggle Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebarToggle');
+
+      if (toggleBtn && sidebar) {
+        // Load saved state from localStorage
+        const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+        if (isCollapsed) {
+          sidebar.classList.add('collapsed');
+        }
+
+        // Toggle sidebar on button click
+        toggleBtn.addEventListener('click', function() {
+          sidebar.classList.toggle('collapsed');
+          // Save state to localStorage
+          localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+        });
+      }
+    });
+  </script>
 </body>
 </html>
