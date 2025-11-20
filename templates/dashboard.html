@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row g-0">
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 bg-light sidebar py-4 shadow-sm min-vh-100">
+    <ul class="nav flex-column">
+
+        <!-- Dashboard -->
+        <li class="nav-item">
+            <a class="nav-link {% if active == 'dashboard' %}active-link{% endif %}"
+               href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+        </li>
+
+        <!-- Academic Progress -->
+        <li class="nav-item">
+    <a class="nav-link" href="{{ url_for('academic_progress') }}">
+        Academic Progress Tracker
+    </a>
+</li>
+
+        <!-- Preschool performance -->
+        <li class="nav-item">
+            <a class="nav-link {% if active == 'preschool' %}active-link{% endif %}"
+               href="{{ url_for('preschool_tracker') }}">
+                Preschool Performance Tracker
+            </a>
+        </li>
+
+        <!-- Learning style -->
+        <li class="nav-item">
+            <a class="nav-link {% if active == 'learning' %}active-link{% endif %}"
+               href="{{ url_for('learning_style') }}">
+                Learning Style Analyzer
+            </a>
+        </li>
+
+        <!-- Tutoring recommendations -->
+        <li class="nav-item">
+            <a class="nav-link {% if active == 'tutoring' %}active-link{% endif %}"
+               href="{{ url_for('tutoring_recommendations') }}">
+                Tutoring Recommendations
+            </a>
+        </li>
+
+        <!-- AI Insights -->
+        <li class="nav-item">
+            <a class="nav-link {% if active == 'insights' %}active-link{% endif %}"
+               href="{{ url_for('ai_insights') }}">
+                AI Insights
+            </a>
+        </li>
+
+        <!-- Personalized Learning Plan -->
+        <li class="nav-item">
+            <a class="nav-link {% if active == 'learning_plan' %}active-link{% endif %}"
+                href="{{ url_for('learning_plan') }}">
+                 Learning Plan
+            </a>
+        </li>
+
+
+    </ul>
+
+        <!-- Educational Resources Hub -->
+        <li class="nav-item">
+            <a class="nav-link {% if active == 'resources' %}active-link{% endif %}" 
+                href="{{ url_for('resources_hub') }}">
+                 Educational Resources Hub
+            </a>
+        </li>
+
+</div>
+
+
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 p-4">
+      {% include content_template %}
+    </div>
+  </div>
+</div>
+{% endblock %}
