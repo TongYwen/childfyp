@@ -23,7 +23,7 @@
 
   {% if request.endpoint not in ['login', 'register', 'reset_password', 'forgot'] %}
     <!-- Navbar (hidden on login page) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-gradient">
       <div class="container">
         <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ url_for('select_child') }}">
           <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" 

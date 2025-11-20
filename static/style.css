@@ -4,9 +4,7 @@
   object-fit: contain;
 }
 .navbar-gradient {
-
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-
+  background: linear-gradient(135deg, #9333ea 0%, #4f46e5 100%) !important;
 }
 .btn-primary {
   background-color: #667eea; 
