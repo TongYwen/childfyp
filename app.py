@@ -84,6 +84,12 @@ def register():
             flash("Please fill all fields", "warning")
             return redirect(url_for('register'))
 
+        # Validate role
+        valid_roles = ['parent', 'admin']
+        if role not in valid_roles:
+            flash("Invalid role selected.", "danger")
+            return redirect(url_for('register'))
+
         hashed = bcrypt.generate_password_hash(password).decode('utf-8')
         conn = get_db_conn()
         cursor = conn.cursor()
