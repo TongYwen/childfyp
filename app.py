@@ -216,6 +216,12 @@ def reset_password(token):
 
     if request.method == 'POST':
         new_password = request.form['password']
+        confirm_password = request.form['confirm_password']
+
+        if new_password != confirm_password:
+            flash("Passwords do not match. Please try again.", "danger")
+            return render_template('reset.html')
+
         hashed = bcrypt.generate_password_hash(new_password).decode('utf-8')
         conn = get_db_conn()
         cursor = conn.cursor()
